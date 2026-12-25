@@ -1,0 +1,48 @@
+{
+  "raw_metrics": {
+    "accuracy": 0.7427355623100304,
+    "roc_auc": 0.8278614105864577,
+    "brier_score": 0.17015253733522373,
+    "log_loss": 0.5066163920870658,
+    "precision": 0.7082511968459588,
+    "recall": 0.6995827538247567,
+    "f1_score": 0.7038902882731598
+  },
+  "calibrated_metrics": {
+    "accuracy": 0.7421276595744681,
+    "roc_auc": 0.8278614105864577,
+    "brier_score": 0.1795992972773356,
+    "log_loss": 0.5526061674693629,
+    "precision": 0.7087818696883853,
+    "recall": 0.6959666203059806,
+    "f1_score": 0.7023157894736842
+  },
+  "deployed_model": "Raw (uncalibrated)",
+  "coefficients": {
+    "Runs to Get": -1.1500859291492598,
+    "required_run_rate": -0.9338882833127842,
+    "run_rate_pressure": -0.756755496322564,
+    "current_run_rate": -0.18477312422807238,
+    "recent_wickets_12": -0.09208240345920388,
+    "recent_runs_12": 0.025096388037249204,
+    "Balls Remaining": 0.22584228062375306,
+    "wickets_left": 0.7819773426256881
+  },
+  "phase_event_impact": {
+    "Boundary": {
+      "Powerplay": 0.041,
+      "Middle": 0.036,
+      "Death": 0.053
+    },
+    "Other": {
+      "Powerplay": 0.009,
+      "Middle": 0.006,
+      "Death": 0.015
+    },
+    "Wicket": {
+      "Powerplay": 0.095,
+      "Middle": 0.079,
+      "Death": 0.074
+    }
+  }
+}

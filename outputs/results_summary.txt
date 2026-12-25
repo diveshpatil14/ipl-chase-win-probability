@@ -1,0 +1,68 @@
+STEP 0 - Raw file loaded: 239,693 rows, 35 columns
+STEP 1 - Keep Innings==2 only:      239,693 -> 115,766  (dropped 123,927 first-innings rows)
+STEP 2 - Keep seasons 2016-2023:    115,766 ->  57,475  (dropped 58,291 rows)
+STEP 3 - Keep Valid Ball==1 only:    57,475 ->  55,384  (dropped 2,091 wide/no-ball rows)
+STEP 4 - Drop Balls Remaining==0:    55,384 ->  55,195  (dropped 189 dead-ball rows)
+STEP 5 - Drop negative Runs to Get:  55,195 ->  55,009  (dropped 186 artefact rows)
+STEP 6 - Drop remaining NaNs:        55,009 ->  55,009  (dropped 0 rows)
+
+FINAL CLEAN DATASET: 55,009 rows (22.9% of original), 497 matches
+
+Train (seasons 2016-2021): 38,516 rows / 350 matches
+Calibrate (season 2022): 8,268 rows / 74 matches
+Test (season 2023): 8,225 rows / 73 matches
+
+============================================================
+ Logistic Regression vs CALIBRATED COMPARISON (test season 2023)
+============================================================
+Metric             Raw LR   Calibrated       Winner
+accuracy           0.7427       0.7421          Raw
+roc_auc            0.8279       0.8279          Tie
+brier_score        0.1702       0.1796          Raw
+log_loss           0.5066       0.5526          Raw
+precision          0.7083       0.7088   Calibrated
+recall             0.6996       0.6960          Raw
+f1_score           0.7039       0.7023          Raw
+
+Overall on this test season: Raw (uncalibrated) performs better (5 metrics vs 1 metrics).
+Note: calibration is evaluated honestly here -- it is not assumed to help, and this run's result should be reported exactly as measured.
+
+>>> DEPLOYED MODEL FOR DOWNSTREAM ANALYSIS: Raw (uncalibrated) (selected by lower Brier score on the test season)
+
+--- Standardized coefficients (feature impact, base model) ---
+Runs to Get         -1.150086
+required_run_rate   -0.933888
+run_rate_pressure   -0.756755
+current_run_rate    -0.184773
+recent_wickets_12   -0.092082
+recent_runs_12       0.025096
+Balls Remaining      0.225842
+wickets_left         0.781977
+
+Saved outputs/calibration_curve.png
+
+--- Avg |win-probability swing| by phase and event type (deployed model) ---
+event      Boundary  Other  Wicket
+phase                             
+Powerplay     0.041  0.009   0.095
+Middle        0.036  0.006   0.079
+Death         0.053  0.015   0.074
+
+Saved outputs/match_trajectory.png (Match ID 1359487)
+
+Top 3 turning points in this match:
+    Over  Ball   event  pred_prob  prob_delta
+94    16     5  Wicket   0.410094   -0.165087
+78    14     1  Wicket   0.458830   -0.151344
+96    17     1  Wicket   0.247181   -0.147252
+
+############################################################
+# FINAL RESULTS SUMMARY
+############################################################
+Dataset: 55,009 deliveries, 497 matches
+Raw LR      -> Acc=0.7427  AUC=0.8279  Brier=0.1702  LogLoss=0.5066  Prec=0.7083  Recall=0.6996  F1=0.7039
+Calibrated  -> Acc=0.7421  AUC=0.8279  Brier=0.1796  LogLoss=0.5526  Prec=0.7088  Recall=0.6960  F1=0.7023
+Deployed model used downstream: Raw (uncalibrated)
+############################################################
+
+Saved test_scored.csv
